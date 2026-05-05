@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Personal Website</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-snap-type: y mandatory;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .page {
+            height: 100vh;
+            scroll-snap-align: start;
+            position: relative;
+        }
+
+        .page-1 {
+            display: flex;
+            height: 100vh;
+            width: 100%;
+        }
+
+        .page-1-left {
+            flex: 1;
+            background-color: #0f0f23;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-left: 50px;
+        }
+
+        .page-1-right {
+            position: relative;
+            width: auto;
+            height: 100vh;
+        }
+
+        .page-1-right img {
+            height: 100%;
+            width: auto;
+            object-fit: contain;
+            object-position: right;
+        }
+
+        .page-1-right::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to right, #0f0f23 0%, rgba(15, 15, 35, 0.7) 30%, transparent 100%);
+        }
+
+        
+
+        .intro-content {
+            max-width: 600px;
+        }
+
+        .intro-content h1 {
+            font-size: 4rem;
+            color: #ffffff;
+            margin-bottom: 30px;
+        }
+
+        .intro-content h2 {
+            font-size: 2rem;
+            color: #ffffff;
+            margin-bottom: 30px;
+        }
+
+        .intro-content .info {
+            font-size: 1.5rem;
+            color: #e0e0e0;
+            line-height: 2;
+        }
+
+        .intro-content .info span {
+            color: #4fc3f7;
+        }
+
+        .page-2 {
+            display: flex;
+            align-items: center;
+            padding: 50px;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        }
+
+        .page-2-content {
+            display: flex;
+            align-items: center;
+            gap: 80px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .profile-image {
+            flex: 0 0 450px;
+            height: 550px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+
+        .profile-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .job-description {
+            flex: 1;
+            color: #ffffff;
+        }
+
+        .job-description h2 {
+            font-size: 3rem;
+            margin-bottom: 30px;
+            color: #4fc3f7;
+        }
+
+        .job-description p {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            color: #b0b0b0;
+        }
+
+        .job-description span {
+            color: #4fc3f7;
+        }
+
+        .page-3 {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 50px;
+        }
+
+        .page-3-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('hkust.jpg') center center / cover no-repeat;
+            opacity: 0.4;
+        }
+
+        .page-3-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            text-align: center;
+        }
+
+        .page-3-content h2 {
+            font-size: 3rem;
+            color: #0f0f23;
+            margin-bottom: 30px;
+        }
+
+        .page-3-content p {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            color: #1a1a2e;
+        }
+
+        .page-4 {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 40px;
+            padding: 50px;
+            background: linear-gradient(135deg, #f5f5f5 0%, #e0e0e0 100%);
+        }
+
+        .page-4 img {
+            width: 350px;
+            height: 450px;
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .scroll-indicator {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(255,255,255,0.5);
+            font-size: 0.9rem;
+            animation: bounce 2s infinite;
+            z-index: 100;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            40% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+            60% {
+                transform: translateX(-50%) translateY(-5px);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .page {
+                padding: 30px;
+            }
+
+            .intro-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .page-2-content {
+                flex-direction: column;
+                gap: 40px;
+            }
+
+            .profile-image {
+                width: 100%;
+                height: 300px;
+                flex: none;
+            }
+
+            .job-description h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page page-1">
+        <div class="page-1-left">
+            <div class="intro-content">
+                <h1>Chan Hong Ming</h1>
+                <h2>Blockchain Engineer</h2>
+                <div class="info">
+                    <p><span>Email:</span> chanmingming599@gmail.com</p>
+                    <p><span>Phone:</span> +852 65828319</p>
+                    <p><span>Github:</span> https://github.com/ChanHongMing</p>
+                </div>
+            </div>
+        </div>
+        <div class="page-1-right">
+            <img src="universal.jpeg" alt="Background">
+        </div>
+    </div>
+
+    <div class="page page-2">
+        <div class="page-2-content">
+            <div class="profile-image">
+                <img src="okx.jpg" alt="OKX Profile">
+            </div>
+            <div class="job-description">
+                <h2>Block Infrastructure Team at OKX</h2>
+                <p>
+                    I work at OKX on the Blockchain Node R&D team, which is under the Blockchain Infrastructure team. I modify blockchain node code to meet internal requirements—specifically for EVM clients—and fix issues in well-known public blockchain node repositories.
+                </p>
+                <p><span>Prize:</span> OKX Supernova Certificate of Achievement</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="page page-3">
+        <div class="page-3-bg"></div>
+        <div class="page-3-content">
+            <h2>HKUST Life</h2>
+            <p>
+                <b>
+                    In 2019, I began my studies at HKUST, majoring in Computer Science and Mathematics.
+                </b>
+            </p>
+            <p>
+                <b>
+                    During my time there, I actively explored various DeFi protocols and crypto projects. After earning an A grade in a blockchain course, my journey as a crypto enthusiast truly took off.
+                </b>
+            </p>
+        </div>
+    </div>
+
+    <div class="scroll-indicator">↓ Scroll down to see more</div>
+</body>
+</html>
